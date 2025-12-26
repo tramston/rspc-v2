@@ -1,0 +1,32 @@
+{
+  "name": "@oscartbeaumont-sd/rspc-workspace",
+  "version": "0.0.0",
+  "description": "A blazingly fast and easy to use TRPC-like server for Rust.",
+  "keywords": [],
+  "author": "Oscar Beaumont",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter=!@oscartbeaumont-sd/rspc-docs --filter=!@oscartbeaumont-sd/rspc-examples-* --filter=!rspc-vscode exec pnpm dev",
+    "build": "pnpm -r --parallel --filter=!@oscartbeaumont-sd/rspc-docs --filter=!@oscartbeaumont-sd/rspc-examples-* --filter=!rspc-vscode exec pnpm build",
+    "postinstall": "pnpm run config build && pnpm build",
+    "test": "pnpm -r --parallel --filter=!@oscartbeaumont-sd/rspc-docs --filter=!@oscartbeaumont-sd/rspc-config --filter=!@oscartbeaumont-sd/rspc-examples-* --filter=!rspc-vscode exec pnpm test",
+    "typecheck": "pnpm -r --filter=!rspc-vscode exec tsc --noEmit",
+    "docs": "pnpm --filter @oscartbeaumont-sd/rspc-docs -- ",
+    "client": "pnpm --filter @oscartbeaumont-sd/rspc-client -- ",
+    "config": "pnpm --filter @oscartbeaumont-sd/rspc-config -- ",
+    "examples": "pnpm --filter @oscartbeaumont-sd/rspc-examples-* -- ",
+    "playground": "pnpm --filter @oscartbeaumont-sd/rspc-playground -- ",
+    "react": "pnpm --filter @oscartbeaumont-sd/rspc-react -- ",
+    "solid": "pnpm --filter @oscartbeaumont-sd/rspc-solid -- ",
+    "tauri": "pnpm --filter @oscartbeaumont-sd/rspc-tauri -- ",
+    "set-package-versions": "node .github/scripts/setPackageVersions.js"
+  },
+  "engines": {
+    "pnpm": ">=7.0.0",
+    "npm": "pnpm",
+    "yarn": "pnpm",
+    "node": ">=16.0.0"
+  },
+  "packageManager": "pnpm@9.7.0"
+}
