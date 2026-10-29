@@ -3,20 +3,19 @@ use std::{borrow::Cow, collections::BTreeMap, future::ready, pin::Pin};
 use futures::{stream::once, Stream};
 use serde_json::Value;
 use specta::DataType;
-use specta_datatype_from::DataTypeFrom;
 
 use crate::ExecError;
 
 use super::{Layer, RequestContext, ValueOrStream};
 
-#[derive(Debug, Clone, DataTypeFrom)]
+#[derive(Debug, Clone)]
 #[cfg_attr(test, derive(specta::Type))]
 #[cfg_attr(test, specta(rename = "ProcedureDef"))]
 pub struct ProcedureDataType {
     pub key: Cow<'static, str>,
-    #[specta(type = serde_json::Value)]
+    #[cfg_attr(test, specta(type = serde_json::Value))]
     pub input: DataType,
-    #[specta(type = serde_json::Value)]
+    #[cfg_attr(test, specta(type = serde_json::Value))]
     pub result: DataType,
 }
 
